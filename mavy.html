@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Mavy Loja Online</title>
+    <style>
+        /* Estilos base para telas de login/cadastro */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            /* Fundo reestabelecido */
+            background: url("fundo mavy.jpg") no-repeat center center fixed; 
+            background-size: cover;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(255,255,255,0.9);
+            padding: 30px;
+            border-radius: 12px;
+            width: 400px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            margin: 100px auto;
+        }
+
+        .logo {
+            display: block;
+            margin: 0 auto 15px;
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 10%;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            background-color: #A50003; 
+        }
+
+        h1 {
+            color: #A50003;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            font-weight: bold;
+            margin: 10px 0 5px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #aaa;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        button {
+            background: #A50003;
+            color: white;
+            padding: 10px;
+            width: 100%;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button.secondary {
+            background: white;
+            color: #A50003;
+            border: 1px solid #A50003;
+            margin-top: 10px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* ---------------- Painel Cliente ---------------- */
+        #painel-cliente {
+            display: none;
+            text-align: left;
+            background: #fff;
+        }
+
+
+        /* Topo */
+        .top-bar {
+            background: #F3E9DD;
+            color: black;
+            padding: 8px 20px;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .top-bar a {
+            color: black;
+            margin-right: 15px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .top-bar a::before {
+            color: black; 
+        }
+        
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 40px;
+            background: #F3E9DD; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .header .logo {
+            width: 120px;
+            height: auto;
+        }
+
+        .search-bar {
+            flex: 1;
+            margin: 0 20px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 30px;
+        }
+
+        .header-icons a {
+            text-decoration: none;
+            text-align: center;
+            color: #000;
+            font-family: Arial, sans-serif;
+        }
+
+        .icon-mini {
+            width: 50px;
+            height: 50px;
+            margin-right: 5px;
+            vertical-align: middle;
+            background-color: #ccc; 
+        }
+
+        .header-icons .mini-text {
+            font-size: 12px;
+            color: #444; 
+        }
+
+        .header-icons .main-text {
+            font-size: 15px;
+            font-weight: bold;
+            color: #000;
+        }
+
+        /* Menu */
+        .menu {
+            background: #F3E9DD;
+            padding: 10px 40px;
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            font-weight: bold;
+            border-bottom: 2px solid #ccc; 
+        }
+
+        .menu a { 
+            background: #F3E9DD;
+            text-decoration: none;
+            color: black; 
+        }
+
+        .menu a:hover {
+            color: #A50003;
+        }
+        
+        /* Produtos (Home) e Detalhes (MANTIDOS) */
+/* NOVO ESTILO DO CARROSSEL - LATERAIS ESTENDIDAS E SETAS NAS BORDAS */
+        .carousel {
+            position: relative;
+            width: 100%;
+            height: 250px; /* Mantém a altura reduzida */
+            overflow: hidden;
+            margin: 0 auto;
+            /* Se você quiser que ele se estenda mais visualmente, pode adicionar um padding vertical */
+            /* padding: 10px 0; */ 
+        }
+
+        .carousel-slide {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; 
+            flex-shrink: 0;
+        }
+        
+        .carousel-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            color: #A50003;
+            border: none;
+            padding: 0; /* Removi o padding para as setas ficarem bem na borda do carrossel */
+            cursor: pointer;
+            z-index: 10;
+            font-size: 40px; /* Aumentei o tamanho da seta para ficar mais visível nas extremidades */
+            line-height: 1; 
+            opacity: 0; /* Invisível por padrão */
+            pointer-events: none; /* Não clicável quando invisível */
+            transition: opacity 0.3s ease-in-out; /* Transição suave */
+            width: 50px; /* Largura definida para o botão */
+            height: 100%; /* Ocupa a altura total do carrossel */
+            display: flex; /* Para centralizar o ícone verticalmente */
+            align-items: center; /* Centraliza verticalmente */
+            justify-content: center; /* Centraliza horizontalmente */
+        }
+        
+        /* As setas aparecem e se tornam clicáveis no hover do carrossel */
+        .carousel:hover .carousel-nav-btn {
+            opacity: 0.9;
+            pointer-events: auto;
+            background-color: rgba(243, 233, 221, 0.5); /* Leve fundo no hover para destacar */
+        }
+        
+        .carousel-nav-btn:hover {
+            opacity: 1;
+            text-shadow: 0 0 5px rgba(0,0,0,0.3);
+            background-color: rgba(243, 233, 221, 0.8); /* Fundo mais opaco no hover */
+        }
+
+        .carousel-nav-btn.prev { left: 0; } /* Posiciona à esquerda */
+        .carousel-nav-btn.next { right: 0; } /* Posiciona à direita */        
+       
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 50px;
+            padding: 40px;
+        }
+
+        .product {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .product img {
+            width: 100%;
+            height: 150px;
+            background: #ccc;
+            margin-bottom: 10px;
+        }
+
+        .product button {
+            background: #9C040A;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .promo-section h2 {
+            color: #DB8F81;
+            margin-bottom: 20px;
+        }
+
+        .linha-divisoria {
+            border: none;
+            border-top: 1px solid #ccc;
+            margin: 0;
+        }
+        
+        #product-detail {
+            background: #fff;
+            padding: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: left;
+        }
+        
+        .product-detail-layout {
+            display: grid;
+            grid-template-areas:
+                "back back"
+                "image info"
+                "description description";
+            grid-template-columns: 40% 60%;
+            gap: 20px;
+            padding-top: 20px;
+        }
+        
+        .back-button {
+            grid-area: back;
+            background: #ccc;
+            color: #333;
+            width: 250px !important;
+            margin-bottom: 15px; 
+        }
+        
+        .detail-image {
+            grid-area: image;
+            text-align: center;
+        }
+        
+        .detail-image img {
+            width: 100%;
+            max-width: 350px;
+            height: auto;
+            object-fit: contain;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 5px;
+            background: #eee; 
+        }
+
+        .detail-info {
+            grid-area: info;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+        
+        .title-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .detail-info h2 {
+            color: #000;
+            margin-top: 0;
+            font-size: 1.8em;
+            margin-right: 15px; 
+        }
+        
+        .detail-price {
+            font-size: 3.5em; 
+            font-weight: bold;
+            color: #A50003; 
+            margin: 10px 0 25px; 
+        }
+        
+        .detail-info button {
+            padding: 15px 10px; 
+            font-size: 18px; 
+            font-weight: bold;
+            width: 80%; 
+            max-width: 350px;
+            align-self: flex-start; 
+        }
+        
+        .detail-description-box {
+            grid-area: description;
+            margin-top: 30px;
+            border-top: 2px solid #F3E9DD;
+            padding-top: 20px;
+        }
+        
+        .detail-description-box h3 {
+            color: #A50003;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        .detail-description-box p {
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        /* ---------------- Layout Sacola ---------------- */
+        #cart-content {
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative; 
+            padding-bottom: 120px; 
+        }
+
+        #cart-content h2 {
+            color: #A50003;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .cart-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            background: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .cart-item input[type="checkbox"] {
+            margin-right: 15px;
+            width: 20px;
+            height: 20px;
+        }
+
+        .cart-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-right: 15px;
+            background-color: #ccc; 
+        }
+
+        .cart-details {
+            flex-grow: 1;
+            text-align: left;
+        }
+
+        .cart-details h4 {
+            margin: 0 0 5px 0;
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        .cart-price {
+            font-weight: bold;
+            color: #A50003;
+            font-size: 1.4em;
+            width: 120px; 
+            text-align: right;
+            margin-left: 20px;
+        }
+
+        /* Barra Fixa Total */
+        .cart-fixed-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #F3E9DD;
+            border-top: 2px solid #A50003;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 999;
+        }
+
+        .cart-total-display {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        .cart-total-display span {
+            font-size: 1.5em;
+            color: #000;
+        }
+
+        .cart-total-display strong {
+            font-size: 2.5em;
+            color: #000; 
+            font-weight: 900; 
+        }
+
+        .cart-fixed-bar button {
+            width: 250px;
+            padding: 15px;
+            font-size: 1.2em;
+        }
+
+        /* ---------------- Checkout Info (Endereço) ---------------- */
+        #checkout-info, #checkout-summary {
+            padding: 40px;
+            max-width: 600px;
+            margin: 50px auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-row > div {
+            flex: 1;
+        }
+
+        #checkout-info input {
+            margin-bottom: 20px;
+        }
+
+        /* ---------------- Checkout Sumário (Pagamento) ---------------- */
+        .summary-box {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            font-size: 1.1em;
+        }
+
+        .summary-item.total {
+            border-top: 1px solid #ccc;
+            margin-top: 10px;
+            padding-top: 10px;
+            font-weight: bold;
+            font-size: 1.5em;
+            color: #A50003;
+        }
+
+        .payment-options {
+            margin-top: 25px;
+        }
+
+        .payment-options label {
+            display: block;
+            margin-bottom: 10px;
+            cursor: pointer;
+            border: 1px solid #eee;
+            padding: 10px;
+            border-radius: 6px;
+        }
+
+        .payment-options input[type="radio"]:checked + label {
+            border-color: #A50003;
+            background: #fff5f5;
+        }
+
+        #cupom-input {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        #cupom-input input {
+            flex-grow: 1;
+            margin-bottom: 0;
+        }
+
+        #cupom-input button {
+            width: 120px;
+            padding: 10px;
+        }
+
+        /* ---------------- Confirmação ---------------- */
+        #order-confirmation {
+            padding: 80px 40px;
+            max-width: 800px;
+            margin: 100px auto;
+            background: #f9f9f9;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        #order-confirmation h2 {
+            color: #008000; 
+            font-size: 2.5em;
+        }
+
+        #order-confirmation p {
+            font-size: 1.2em;
+            color: #333;
+            margin-top: 20px;
+        }
+
+        /* ---------------- Chat MaIA ---------------- */
+        #chat-maia {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 350px;
+            height: 450px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            display: flex;
+            flex-direction: column;
+            z-index: 1000; 
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: #A50003;
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-close {
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: lighter;
+            opacity: 0.8;
+        }
+        
+        .chat-body {
+            flex-grow: 1;
+            padding: 15px;
+            overflow-y: auto;
+            /* background-color: #F3E9DD; */ /* Removido para usar a imagem */
+            background-image: url("20251021_201431_0000.PNG"); /* Sua imagem de fundo */
+            background-size: cover; /* Ajusta a imagem para cobrir todo o fundo */
+            background-position: center; /* Centraliza a imagem */
+            background-repeat: no-repeat; /* Evita que a imagem se repita */
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Opcional: Para as mensagens ficarem mais legíveis sobre a imagem */
+        .maia-message {
+            background-color: rgba(224, 224, 224, 0.85); /* Fundo semi-transparente */
+            align-self: flex-start;
+            text-align: left;
+        }
+
+        .user-message {
+            background-color: rgba(165, 0, 3, 0.85); /* Fundo semi-transparente */
+            color: white;
+            align-self: flex-end;
+            text-align: left;
+        }
+
+        .chat-message {
+            padding: 8px 12px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            max-width: 80%;
+            line-height: 1.4;
+        }
+
+        .chat-input {
+            padding: 10px;
+            border-top: 1px solid #ccc;
+            display: flex;
+            align-items: center;
+        }
+
+        .chat-input input {
+            flex-grow: 1;
+            border: 1px solid #aaa;
+            border-radius: 20px;
+            padding: 10px;
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .chat-input button {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #A50003;
+            color: white;
+            margin-left: 10px;
+            padding: 0;
+            font-size: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="tela-inicial" class="container">
+    <img src="logomavy.png" alt="Logo Mavy" class="logo">
+    <h1>Bem-vindo</h1>
+    <button onclick="mostrarTela('login-cliente')">Cliente</button>
+    <button onclick="mostrarTela('login-colaborador')" class="secondary">Colaborador</button>
+    </div>
+
+    <div id="login-cliente" class="container hidden">
+    <img src="logomavy.png" alt="Logo Mavy" class="logo">
+    <h1>Login - Cliente</h1>
+    <label>E-mail</label>
+    <input type="email" id="cliente-email" placeholder="Digite seu email">
+    <label>Senha</label>
+    <input type="password" id="cliente-senha" placeholder="Digite sua senha">
+    <button onclick="loginCliente()">Entrar</button>
+    <p>Não possui uma conta?</p>
+    <button onclick="mostrarTela('cadastro-cliente')" class="secondary">Cadastre-se</button>
+    </div>
+
+    <div id="cadastro-cliente" class="container hidden" style="width: 400px; height: 500px; overflow-y: auto;">
+    <img src="logomavy.png" alt="Logo Mavy" class="logo">
+    <h1 style="font-size: 22px;">Cadastro de Cliente</h1>
+
+    <label>Email</label>
+    <input type="email" id="cadastro-email">
+
+    <label>Nome</label>
+    <input type="text" id="cadastro-nome">
+
+    <label>Sobrenome</label>
+    <input type="text" id="cadastro-sobrenome">
+
+    <label>CPF</label>
+    <input type="text" id="cadastro-cpf">
+
+    <label>Data de Nascimento</label>
+    <input type="date" id="cadastro-data">
+
+    <label>Telefone</label>
+    <select id="cadastro-prefixo">
+        <option value="+55">+55 Brasil</option>
+        <option value="+1">+1 EUA</option>
+        <option value="+351">+351 Portugal</option>
+        <option value="+44">+44 Reino Unido</option>
+        <option value="+33">+33 França</option>
+    </select>
+    <input type="text" id="cadastro-telefone" placeholder="Número">
+
+    <label>Gênero</label>
+    <select id="cadastro-genero">
+        <option>Feminino</option>
+        <option>Masculino</option>
+        <option>Não listado</option>
+        <option>Prefiro não informar</option>
+    </select>
+
+    <label>Senha</label>
+    <input type="password" id="cadastro-senha">
+
+    <button onclick="criarConta()">Criar conta</button>
+    </div>
+
+    <div id="login-colaborador" class="container hidden">
+    <img src="logomavy.png" alt="Logo Mavy" class="logo">
+    <h1>Login - Colaborador</h1>
+    <label>Usuário</label>
+    <input type="text" id="colab-usuario" placeholder="Digite seu usuário">
+    <label>Senha</label>
+    <input type="password" id="colab-senha" placeholder="Digite sua senha">
+    <button onclick="loginColaborador()">Entrar</button>
+    </div>
+
+
+    <div id="painel-cliente">
+        <div class="top-bar">
+
+            <div>
+                <a href="#">𖠋 Acessibilidade</a>
+                <a href="#">𖡡 Nossa Loja</a>
+                <a href="#">✉︎ Precisa de ajuda?</a>
+            </div>
+            <div>
+                <a href="#">𖡡 Infome a sua localização</a>
+                <a href="#">|</a>
+                <a href="javascript:void(0)" onclick="mostrarTela('painel-cliente', 'cart')">⎘ Meus Pedidos</a>
+                <a href="javascript:void(0)" onclick="mostrarTela('painel-cliente', 'cart')">❤ Favoritos</a> 
+            </div>
+        </div>
+
+        <hr class="linha-divisoria">
+
+        <div class="header">
+        <img src="logocliente.jpeg" alt="Logo Mavy" class="logo">
+        <div class="search-bar">
+            <input type="text" placeholder="Busque por produtos...">
+        </div> 
+        <div class="header-icons">
+            <a href="#">
+            <span class="mini-text">Olá!</span><br>
+            <span class="main-text"> Minha Conta </span>
+            <img src="conta.jpeg" class="icon-mini" alt="Minha Conta">
+            </a>          
+            <a href="javascript:void(0)" onclick="mostrarTela('painel-cliente', 'cart')">
+            <span class="mini-text">Sua</span><br>
+            <span class="main-text"> Sacola </span>
+            <img src="sacola.jpeg" class="icon-mini" alt="Sacola">
+            </a>
+            <a href="javascript:void(0)" onclick="mostrarTela('painel-cliente', 'tecnologias')">
+            <span class="mini-text">Nossas</span><br>
+            <span class="main-text"> tecnologias </span>
+            <img src="tec.jpeg" class="icon-mini" alt="Tecnologias">
+            </a>
+                                </div>
+        </div>
+
+        <div class="menu">
+            <a href="javascript:void(0)" onclick="mostrarTela('painel-cliente', 'home')">Home</a>
+            <a href="#">Ofertas!</a>
+            <a href="#">Promoções</a>
+            <a href="#">Esfoliantes</a>
+            <a href="#">Hidratantes</a>
+            <a href="#">Kits</a>
+            <a href="#">Cuidados pessoais</a>
+            <a href="#">Bem-Estar</a>
+            <a href="#">Blog Mavy</a>
+            <a href="javascript:void(0)" onclick="toggleChat()">MaIA ♛</a>  
+        </div>
+
+        <div id="home-content">
+            <div class="carousel">
+                <div class="carousel-slide" id="carousel-slide">
+                    <img src="Design sem nome_20251021_193745_0000.PNG" alt="Slide 1 - Esfoliantes">
+                    <img src="Design sem nome_20251021_193758_0000.PNG" alt="Slide 2 - Hidratantes">
+                </div>
+                <button class="carousel-nav-btn prev" onclick="prevSlide()">&#10094;</button>
+                <button class="carousel-nav-btn next" onclick="nextSlide()">&#10095;</button>
+            </div>
+            <h2>Produtos</h2>
+            <div class="products">
+                <div class="product">
+                    <img src="manga1.jpeg">
+                    <h3>Esfoliante de manga</h3>
+                    <p>R$45,50</p>
+                    <button onclick="mostrarDetalhesProduto('manga', 'esfoliante')">Ver Detalhes</button>
+                </div>
+                <div class="product">
+                    <img src="maracuja1.jpeg">
+                    <h3>Esfoliante de maracuja</h3>
+                    <p>R$45,50</p>
+                    <button onclick="mostrarDetalhesProduto('maracuja', 'esfoliante')">Ver Detalhes</button>
+                </div>
+                <div class="product">
+                    <img src="morango1.jpeg">
+                    <h3>Esfoliante de morango</h3>
+                    <p>R$45,50</p>
+                    <button onclick="mostrarDetalhesProduto('morango', 'esfoliante')">Ver Detalhes</button>
+                </div>
+                <div class="product">
+                    <img src="melancia1.jpeg">
+                    <h3>Esfoliante de melancia</h3>
+                    <p>R$45,50 </p>
+                    <button onclick="mostrarDetalhesProduto('melancia', 'esfoliante')">Ver Detalhes</button>
+                </div>
+                <div class="product">
+                    <img src="manga2.jpeg">
+                    <h3>Hidratante de manga</h3>
+                    <p>R$50,00 </p>
+                    <button onclick="mostrarDetalhesProduto('manga', 'hidratante')">Ver Detalhes</button>
+                </div>
+                <div class="product">
+                    <img src="maracuja2.jpeg">
+                    <h3>Hidratante de maracuja</h3>
+                    <p>R$50,00 </p>
+                    <button onclick="mostrarDetalhesProduto('maracuja', 'hidratante')">Ver Detalhes</button>
+                </div>
+                <div class="product">
+                    <img src="morango2.jpeg">
+                    <h3>Hidratante de motango</h3>
+                    <p>R$50,00</p>
+                    <button onclick="mostrarDetalhesProduto('morango', 'hidratante')">Ver Detalhes</button>
+                </div>
+                <div class="product">
+                    <img src="melancia2.jpeg">
+                    <h3>Hidratente de melancia</h3>
+                    <p>R$50,00 </p>
+                    <button onclick="mostrarDetalhesProduto('melancia', 'hidratante')">Ver Detalhes</button>
+                </div>
+            </div>
+
+            <div class="promo-section">
+                <h2>Promoções Mavy</h2>
+                <p>Aqui você pode destacar suas promoções</p>
+            </div>
+        </div>
+
+        <div id="product-detail" class="hidden">
+            <div class="product-detail-layout">
+                <button class="back-button" onclick="mostrarTela('painel-cliente', 'home')">← Voltar para Produtos</button>
+                
+                <div class="detail-image">
+                    <img id="detail-img" src="" alt="Imagem do Produto">
+                </div>
+                <div class="detail-info">
+                    <div class="title-group">
+                        <h2 id="detail-title">Nome do Produto</h2>
+                    </div>
+                    
+                    <p class="detail-price" id="detail-price">R$ 00,00</p>
+                    <button onclick="adicionarASacola(produtoAtual.fruta, produtoAtual.tipo)">Adicionar à Sacola</button>
+                </div>
+                
+                <div class="detail-description-box">
+                    <h3>Descrição Completa</h3>
+                    <p id="detail-text">Descrição detalhada do produto</p>
+                    
+                    <h3>Modo de Uso</h3>
+                    <p id="detail-how-to">Modo de uso do produto.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div id="cart-content" class="hidden">
+            <h2>🛒 Sua Sacola de Compras</h2>
+            <div class="cart-list" id="cart-list">
+                </div>
+            
+            <div class="cart-fixed-bar hidden">
+                <div class="cart-total-display">
+                    <span>Total Selecionado:</span>
+                    <strong id="cart-total-value">R$ 0,00</strong>
+                </div>
+                <button onclick="proximaEtapaCheckout('checkout-info')">Finalizar Compra</button>
+            </div>
+        </div>
+        <div id="checkout-info" class="hidden">
+            <h2>1. Informações e Localização</h2>
+            <p>Precisamos de seus dados para emissão da nota e entrega.</p>
+            
+            <label>Nome Completo</label>
+            <input type="text" id="info-nome" placeholder="Seu nome">
+            
+            <div class="form-row">
+                <div>
+                    <label>Telefone</label>
+                    <input type="text" id="info-tel" placeholder="(xx) xxxxx-xxxx">
+                </div>
+                <div>
+                    <label>E-mail</label>
+                    <input type="email" id="info-email" placeholder="email@exemplo.com">
+                </div>
+            </div>
+            
+            <label>CEP (Localização)</label>
+            <input type="text" id="info-cep" placeholder="00000-000">
+            
+            <div class="form-row">
+                <div>
+                    <label>Endereço (Rua/Av.)</label>
+                    <input type="text" id="info-rua" placeholder="Nome da Rua/Avenida">
+                </div>
+                <div>
+                    <label>Número</label>
+                    <input type="text" id="info-numero" placeholder="Nº">
+                </div>
+            </div>
+            
+            <label>Complemento (Opcional)</label>
+            <input type="text" id="info-complemento" placeholder="Apto, Bloco, Casa">
+            
+            <button onclick="proximaEtapaCheckout('checkout-summary')">Continuar para Pagamento</button>
+        </div>
+        <div id="checkout-summary" class="hidden">
+            <h2>2. Finalização e Pagamento</h2>
+
+            <div class="summary-box">
+                <h3>Resumo do Pedido</h3>
+                <div class="summary-item">
+                    <span>Subtotal:</span>
+                    <span id="summary-subtotal">R$ 0,00</span>
+                </div>
+                <div class="summary-item">
+                    <span>Frete:</span>
+                    <span id="summary-frete">R$ 15,00</span>
+                </div>
+                <div class="summary-item">
+                    <span>Prazo de Entrega:</span>
+                    <span>5-7 dias úteis</span>
+                </div>
+                <div class="summary-item total">
+                    <span>Total a Pagar:</span>
+                    <span id="summary-total-final">R$ 0,00</span>
+                </div>
+            </div>
+
+            <h3>Cupom de Desconto</h3>
+            <div id="cupom-input">
+                <input type="text" id="cupom-code" placeholder="Digite seu cupom">
+                <button onclick="aplicarCupom()">Aplicar</button>
+            </div>
+
+            <h3>Formas de Pagamento</h3>
+            <div class="payment-options">
+                <input type="radio" id="pay-pix" name="payment-method" value="PIX" checked>
+                <label for="pay-pix">PIX (Confirmação Imediata)</label>
+
+                <input type="radio" id="pay-card" name="payment-method" value="Cartão">
+                <label for="pay-card">Cartão de Crédito (Visa, Master, Elo)</label>
+
+                <input type="radio" id="pay-boleto" name="payment-method" value="Boleto">
+                <label for="pay-boleto">Boleto Bancário (Prazo de 1 dia)</label>
+            </div>
+            
+            <button style="margin-top: 30px;" onclick="finalizarCompra()">Confirmar Compra</button>
+        </div>
+        <div id="order-confirmation" class="hidden">
+            <h2>🎉 Pedido Realizado com Sucesso!</h2>
+            <p style="color: #A50003;">O seu pedido foi enviado para a empresa Mavy e logo será processado.</p>
+            <p>Você receberá um email de confirmação com todos os detalhes.</p>
+            <button onclick="mostrarTela('painel-cliente', 'home')" class="secondary">Voltar para a Home</button>
+        </div>
+        <div id="tecnologias-content" class="hidden">
+            <div style="padding: 40px; max-width: 1200px; margin: 0 auto;">
+                <h2 style="color: #A50003; text-align: center; margin-bottom: 40px;">Tecnologias Mavy: Máquinas e Análise</h2>
+
+                <h3 style="color: #000; text-align: left; border-bottom: 2px solid #ccc; padding-bottom: 10px; margin-top: 30px;">Máquinas de Produção</h3>
+                <div class="products">
+                    
+                    <div class="product">
+                        <div style="background: #eee; height: 150px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px;">
+                            <img src="Screenshot_20250913_200941_Google.jpg">
+                        </div>
+                        <h3>Misturador Industrial</h3>
+                        <p>Mistura e homogeneiza grandes lotes de matéria-prima.</p>
+                        <p style="font-size: 1.2em; font-weight: bold; color: #A50003;">R$250.000,00</p>
+                        <button onclick="alert('Máquina adicionada para cotação!')">Detalhes/Cotação</button>
+                    </div>
+                    
+                    <div class="product">
+                        <div style="background: #eee; height: 150px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px;">
+                           <img src="Screenshot_20250913_201034_Google.jpg">
+                        </div>
+                        <h3>Reator de Processos</h3>
+                        <p>Equipamento essencial para reações químicas controladas.</p>
+                        <p style="font-size: 1.2em; font-weight: bold; color: #A50003;">R$350.000,00</p>
+                        <button onclick="alert('Máquina adicionada para cotação!')">Detalhes/Cotação</button>
+                    </div>
+                    
+                    <div class="product">
+                        <div style="background: #eee; height: 150px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px;">
+                           <img src="Screenshot_20250913_202434_Google.jpg">
+                        </div>
+                        <h3>Emulsificador de Alta Pressão</h3>
+                        <p>Cria emulsões estáveis, garantindo a textura cremosa do produto.</p>
+                        <p style="font-size: 1.2em; font-weight: bold; color: #A50003;">R$280.000,00</p>
+                        <button onclick="alert('Máquina adicionada para cotação!')">Detalhes/Cotação</button>
+                    </div>
+
+                    <div class="product">
+                        <div style="background: #eee; height: 150px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px;">
+                            <img src="Screenshot_20250913_202617_Google.jpg">
+                        </div>
+                        <h3>Máquina de Exaustão</h3>
+                        <p>Garante a segurança e pureza do ar no ambiente de produção.</p>
+                        <p style="font-size: 1.2em; font-weight: bold; color: #A50003;">R$150.000,00</p>
+                        <button onclick="alert('Máquina adicionada para cotação!')">Detalhes/Cotação</button>
+                    </div>
+                </div>
+
+                <h3 style="color: #000; text-align: left; border-bottom: 2px solid #ccc; padding-bottom: 10px; margin-top: 30px;">Máquinas de Análise e Qualidade</h3>
+                <div class="products">
+                    <div class="product">
+                        <div style="background: #eee; height: 150px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px;">
+                            <img src="1_20250914_002908_0000.png">
+                        </div>
+                        <h3>Balança Analítica</h3>
+                        <p>Mede com precisão extrema as quantidades dos componentes ativos.</p>
+                        <p style="font-size: 1.2em; font-weight: bold; color: #A50003;">R$85.000,00</p>
+                        <button onclick="alert('Máquina adicionada para cotação!')">Detalhes/Cotação</button>
+                    </div>
+                    
+                    <div class="product">
+                        <div style="background: #eee; height: 150px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px;">
+                            <img src="3_20250914_002909_0002.png">
+                        </div>
+                        <h3>Viscosímetro</h3>
+                        <p>Testa a consistência e fluidez do produto, crucial para a aplicação.</p>
+                        <p style="font-size: 1.2em; font-weight: bold; color: #A50003;">R$110.000,00</p>
+                        <button onclick="alert('Máquina adicionada para cotação!')">Detalhes/Cotação</button>
+                    </div>
+
+                    <div class="product">
+                        <div style="background: #eee; height: 150px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px;">
+                            <img src="4_20250914_002909_0003.png">
+                        </div>
+                        <h3>Espectrofotômetro</h3>
+                        <p>Analisa cores e concentração de substâncias para controle de qualidade.</p>
+                        <p style="font-size: 1.2em; font-weight: bold; color: #A50003;">R$145.000,00</p>
+                        <button onclick="alert('Máquina adicionada para cotação!')">Detalhes/Cotação</button>
+                    </div>
+                    
+                    <div class="product">
+                        <div style="background: #eee; height: 150px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px;">
+                            <img src="5_20250914_002909_0004.png">
+                        </div>
+                        <h3>Medidor de pH</h3>
+                        <p>Verifica o nível de acidez ou alcalinidade, garantindo segurança na pele.</p>
+                        <p style="font-size: 1.2em; font-weight: bold; color: #A50003;">R$75.000,00</p>
+                        <button onclick="alert('Máquina adicionada para cotação!')">Detalhes/Cotação</button>
+                    </div>
+                </div>
+
+                <h3 style="color: #000; text-align: left; border-bottom: 2px solid #ccc; padding-bottom: 10px; margin-top: 30px;">Nosso Espelho de Análise</h3>
+                <div class="products" style="grid-template-columns: minmax(200px, 300px);">
+                    <div class="product" style="text-align: left; padding: 20px;">
+                        <div style="background: #eee; height: 200px; display: flex; align-items: center; justify-content: center; margin-bottom: 15px;">
+                            <img src="IMG-20250914-WA0023.jpg">
+                        </div>
+                        <h3 style="text-align: center;">Espelho Mavy Scan</h3>
+                        <p style="text-align: center; color: #A50003; font-weight: bold; font-size: 1.5em;">R$15.000,00</p>
+                        <p style="font-size: 0.9em;">
+                            Espelho com uma tecnologia de identificar como está a pele do cliente, através de um scanner que identifica e analisa todas as camadas da pele.
+                        </p>
+                        <button style="margin-top: 15px;" onclick="alert('Produto adicionado para compra!')">Comprar Espelho</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="ia-contract-banner" style="margin: 50px auto; padding: 40px; background: #F3E9DD; border: 2px solid #A50003; border-radius: 12px; max-width: 800px; text-align: center;">
+                <h3 style="color: #A50003; font-size: 1.8em; margin-bottom: 15px;">Quer Contratar Nossos Serviços de IA para seu Negócio?</h3>
+                <p style="font-size: 1.1em; color: #333; margin-bottom: 30px;">Otimize sua produção e análise de dados com a inteligência artificial da Mavy.</p>
+                <button style="width: 300px; background: #000; color: white;" onclick="iniciarChatIA()">Entrar em Contato</button>
+            </div>
+        </div>
+        </div>
+
+    <div id="chat-maia" style="display: none;">
+    <div class="chat-header">
+        MaIA - Assistente Virtual Mavy ♛ 
+        <span class="chat-close" onclick="toggleChat()">✖</span>
+    </div>
+    <div class="chat-body" id="chat-body">
+        <div class="chat-message maia-message">
+            Olá! Eu sou a MaIA 🎀, sua assistente virtual da Mavy. Para te dar as melhores dicas, me diga, como posso te ajudar hoje?
+        </div>
+    </div>
+    <div class="chat-input">
+        <input type="text" id="chat-input-text" placeholder="Digite sua mensagem...">
+        <button onclick="enviarMensagem()">➤</button>
+    </div>
+    </div>
+
+    <script>
+    const colaboradores = {
+        "laura-ceo-mavy": "1709",
+        "livia-ceo-mavy": "1805",
+        "mariabeatriz-ceo-mavy": "2107"
+    };
+
+    let produtoAtual = {};
+    let favoritos = []; 
+    let frete = 15.00;
+    let descontoCupom = 0.00;
+    
+    // Itens na Sacola
+    let sacola = [
+        { id: "esfoliante-maracuja", preco: 45.50, quantidade: 1, selecionado: true },
+        { id: "hidratante-manga", preco: 50.00, quantidade: 1, selecionado: true },
+        { id: "esfoliante-melancia", preco: 45.50, quantidade: 1, selecionado: false }
+    ];
+    
+    // VARIÁVEIS DO CARROSSEL
+    const carouselImages = [
+        "Design sem nome_20251021_193745_0000.PNG", 
+        "Design sem nome_20251021_193758_0000.PNG"
+    ];
+    let currentSlide = 0;
+    
+    // --- FUNÇÕES DO CARROSSEL (MANTIDAS) ---
+    function updateCarousel() {
+        const slideContainer = document.getElementById('carousel-slide');
+        if (slideContainer) {
+            slideContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+    }
+
+    function nextSlide() {
+        currentSlide = (currentSlide + 1) % carouselImages.length;
+        updateCarousel();
+    }
+
+    function prevSlide() {
+        currentSlide = (currentSlide - 1 + carouselImages.length) % carouselImages.length;
+        updateCarousel();
+    }
+    
+    // Auto-slide a cada 5 segundos (opcional, mas comum em carrosséis)
+    let autoSlideInterval;
+    function startAutoSlide() {
+        if (autoSlideInterval) clearInterval(autoSlideInterval);
+        autoSlideInterval = setInterval(nextSlide, 5000); 
+    }
+    
+    // --- BANCO DE DADOS E REGRAS DE PRODUTOS ---
+    const produtosMavyData = [
+        // Dados do Maracujá
+        { id: "esfoliante-maracuja", fruta: "maracuja", tipo: "esfoliante", foco: ["sensivel", "irritada", "calmante", "vermelhidao", "coceira"], nome: "Esfoliante de Maracujá", preco: 45.50, img: "maracuja1.jpeg", descricao: "O Esfoliante de Maracujá Mavy é formulado com sementes naturais e extrato puro de Maracujá...", uso: "Aplique na pele úmida e massageie em círculos leves...", },
+        { id: "hidratante-maracuja", fruta: "maracuja", tipo: "hidratante", foco: ["sensivel", "irritada", "calmante", "vermelhidao", "coceira"], nome: "Hidratante de Maracujá", preco: 50.00, img: "maracuja2.jpeg", descricao: "Hidratante com ação calmante intensiva. Enriquecido com óleo de maracujá...", uso: "Aplique diariamente (manhã e noite) na pele limpa e seca...", },
+        // Outros Produtos
+        { id: "esfoliante-morango", nome: "Esfoliante de Morango", preco: 45.50, img: "morango1.jpeg", foco: ["oleosa", "acne"], fruta: "morango", tipo: "esfoliante", descricao: "Com propriedades adstringentes e rico em Vitamina C...", uso: "Use na pele úmida..." },
+        { id: "hidratante-morango", nome: "Hidratante de Morango", preco: 50.00, img: "morango2.jpeg", foco: ["oleosa", "acne"], fruta: "morango", tipo: "hidratante", descricao: "Este hidratante oferece nutrição equilibrada...", uso: "Aplique uma camada fina diariamente..." },
+        { id: "esfoliante-manga", nome: "Esfoliante de Manga", preco: 45.50, img: "manga1.jpeg", foco: ["ressecada", "seca"], fruta: "manga", tipo: "esfoliante", descricao: "Um esfoliante com base cremosa...", uso: "Use 1 vez por semana. Massageie suavemente..." },
+        { id: "hidratante-manga", nome: "Hidratante de Manga", preco: 50.00, img: "manga2.jpeg", foco: ["ressecada", "seca"], fruta: "manga", tipo: "hidratante", descricao: "O SOS para pele extremamente seca...", uso: "Aplique generosamente todos os dias..." },
+        { id: "esfoliante-melancia", nome: "Esfoliante de Melancia", preco: 45.50, img: "melancia1.jpeg", foco: ["hidratacao", "revitalizacao"], fruta: "melancia", tipo: "esfoliante", descricao: "O Esfoliante de Melancia Mavy é um shot de vitaminas...", uso: "Use 2 vezes por semana na pele úmida..." },
+        { id: "hidratante-melancia", nome: "Hidratante de Melancia", preco: 50.00, img: "melancia2.jpeg", foco: ["hidratacao", "revitalizacao"], fruta: "melancia", tipo: "hidratante", descricao: "Com alto teor de água e vitaminas...", uso: "Aplique diariamente no corpo..." }
+    ];
+
+    const produtosMavy = [
+        { fruta: "maracuja", esfoliante: produtosMavyData[0], hidratante: produtosMavyData[1], dica: "..." },
+        { fruta: "morango", esfoliante: produtosMavyData[2], hidratante: produtosMavyData[3], dica: "..." },
+        { fruta: "manga", esfoliante: produtosMavyData[4], hidratante: produtosMavyData[5], dica: "..." },
+        { fruta: "melancia", esfoliante: produtosMavyData[6], hidratante: produtosMavyData[7], dica: "..." }
+    ];
+
+    // Função auxiliar para formatar preço
+    function formatarPreco(valor) {
+        return `R$ ${valor.toFixed(2).replace('.', ',')}`;
+    }
+
+    // --- FUNÇÃO PRINCIPAL PARA MOSTRAR AS TELAS ---
+    function mostrarTela(id, subSecao = 'home') {
+        // 1. Esconde todas as telas de login/cadastro
+        document.querySelectorAll(".container").forEach(div => div.classList.add("hidden"));
+        document.getElementById("painel-cliente").style.display = "none";
+        document.getElementById("chat-maia").style.display = "none";
+        
+        // Para o carrossel quando o foco não for a Home
+        if (subSecao !== 'home') {
+             if (autoSlideInterval) clearInterval(autoSlideInterval);
+        }
+        
+        // 2. Esconde todas as subseções e a barra fixa
+        document.getElementById('home-content').classList.add('hidden');
+        document.getElementById('product-detail').classList.add('hidden');
+        document.getElementById('cart-content').classList.add('hidden');
+        document.getElementById('checkout-info').classList.add('hidden');
+        document.getElementById('checkout-summary').classList.add('hidden');
+        document.getElementById('order-confirmation').classList.add('hidden');
+        document.getElementById('tecnologias-content').classList.add('hidden');
+        
+        document.querySelector('.cart-fixed-bar')?.classList.add('hidden');
+
+
+        if (id === 'painel-cliente') {
+            document.getElementById("painel-cliente").style.display = "block";
+            
+            // 3. Mostra a subseção correta
+            if (subSecao === 'detail') {
+                document.getElementById('product-detail').classList.remove('hidden');
+            } 
+            else if (subSecao === 'tecnologias') {
+                document.getElementById('tecnologias-content').classList.remove('hidden');
+            }
+            else if (subSecao === 'cart') {
+                renderizarSacola();
+                document.getElementById('cart-content').classList.remove('hidden');
+                document.querySelector('.cart-fixed-bar').classList.remove('hidden'); 
+            } else if (subSecao === 'checkout-info') {
+                document.getElementById('checkout-info').classList.remove('hidden');
+            } else if (subSecao === 'checkout-summary') {
+                document.getElementById('checkout-summary').classList.remove('hidden');
+                calcularTotalFinal(); 
+            } else if (subSecao === 'confirmation') {
+                document.getElementById('order-confirmation').classList.remove('hidden');
+            } else { // 'home'
+                document.getElementById('home-content').classList.remove('hidden');
+                startAutoSlide(); // Inicia o carrossel ao voltar para Home
+            }
+        } else {
+            document.getElementById(id).classList.remove("hidden");
+        }
+    }
+
+
+    // --- FUNÇÕES DA SACOLA ---
+
+    function calcularTotalSacola() {
+        let total = sacola.reduce((acc, item) => {
+            if (item.selecionado) {
+                return acc + (item.preco * item.quantidade);
+            }
+            return acc;
+        }, 0);
+        return total;
+    }
+
+    function toggleSelecaoItem(itemId) {
+        const item = sacola.find(i => i.id === itemId);
+        if (item) {
+            item.selecionado = !item.selecionado;
+            atualizarTotalSacolaDisplay();
+        }
+    }
+
+    function atualizarTotalSacolaDisplay() {
+        const total = calcularTotalSacola();
+        document.getElementById('cart-total-value').textContent = formatarPreco(total);
+    }
+    
+    function renderizarSacola() {
+        const cartListContainer = document.getElementById('cart-list');
+        let htmlContent = '';
+        
+        if (sacola.length === 0) {
+            cartListContainer.innerHTML = '<p style="text-align: center; color: #555;">Sua sacola está vazia. Adicione produtos na Home!</p>';
+            atualizarTotalSacolaDisplay();
+            return;
+        }
+
+        sacola.forEach(itemSacola => {
+            const itemProduto = produtosMavyData.find(p => p.id === itemSacola.id);
+            
+            if (itemProduto) {
+                htmlContent += `
+                    <div class="cart-item">
+                        <input type="checkbox" id="check-${itemSacola.id}" 
+                                ${itemSacola.selecionado ? 'checked' : ''}
+                                onclick="toggleSelecaoItem('${itemSacola.id}')">
+                        <img src="${itemProduto.img}" alt="${itemProduto.nome}">
+                        <div class="cart-details">
+                            <h4>${itemProduto.nome}</h4>
+                            <p>Qtd: ${itemSacola.quantidade}</p>
+                        </div>
+                        <span class="cart-price">${formatarPreco(itemProduto.preco * itemSacola.quantidade)}</span>
+                    </div>
+                `;
+            }
+        });
+
+        cartListContainer.innerHTML = htmlContent;
+        atualizarTotalSacolaDisplay();
+    }
+    
+    function adicionarASacola(fruta, tipo) {
+        const produtoData = produtosMavy.find(p => p.fruta === fruta);
+        const item = produtoData ? produtoData[tipo] : null;
+
+        if (item) {
+            const index = sacola.findIndex(i => i.id === item.id);
+            
+            if (index > -1) {
+                sacola[index].quantidade += 1;
+            } else {
+                sacola.push({
+                    id: item.id,
+                    preco: item.preco,
+                    quantidade: 1,
+                    selecionado: true
+                });
+            }
+            alert(`"${item.nome}" adicionado à sacola!`);
+        }
+    }
+
+
+    // --- FUNÇÕES DE CHECKOUT ---
+
+    function proximaEtapaCheckout(proximaTela) {
+        const total = calcularTotalSacola();
+        if (total === 0) {
+            alert("Selecione pelo menos um produto na sacola para continuar a compra.");
+            return;
+        }
+        
+        if (proximaTela === 'checkout-summary') {
+            const nome = document.getElementById('info-nome').value;
+            const cep = document.getElementById('info-cep').value;
+            if (!nome || !cep) {
+                alert("Por favor, preencha o nome e o CEP para continuar.");
+                return;
+            }
+        }
+
+        mostrarTela('painel-cliente', proximaTela);
+    }
+    
+    function aplicarCupom() {
+        const cupomCode = document.getElementById('cupom-code').value.toUpperCase();
+        
+        descontoCupom = 0.00;
+        frete = 15.00;
+
+        if (cupomCode === "MAVY10") {
+            descontoCupom = 0.10;
+            alert("Cupom MAVY10 aplicado! Você ganhou 10% de desconto.");
+        } else if (cupomCode === "FRETEZERO") {
+            frete = 0.00;
+            alert("Cupom FRETEZERO aplicado! Seu frete agora é grátis.");
+        } else {
+            alert("Cupom inválido ou expirado.");
+        }
+        
+        calcularTotalFinal();
+    }
+
+    function calcularTotalFinal() {
+        const subtotal = calcularTotalSacola();
+        const valorDesconto = subtotal * descontoCupom;
+        const totalComDesconto = subtotal - valorDesconto;
+        const totalFinal = totalComDesconto + frete;
+        
+        document.getElementById('summary-subtotal').textContent = formatarPreco(subtotal);
+        document.getElementById('summary-frete').textContent = frete === 0 ? "Grátis" : formatarPreco(frete);
+        document.getElementById('summary-total-final').textContent = formatarPreco(totalFinal);
+    }
+
+    function finalizarCompra() {
+        const metodoPagamento = document.querySelector('input[name="payment-method"]:checked').value;
+        const totalPagar = document.getElementById('summary-total-final').textContent;
+
+        if (confirm(`Confirma a compra no valor de ${totalPagar} usando ${metodoPagamento}?`)) {
+            
+            sacola = sacola.filter(item => !item.selecionado);
+            
+            descontoCupom = 0.00;
+            frete = 15.00;
+            
+            mostrarTela('painel-cliente', 'confirmation');
+        }
+    }
+
+
+    // --- FUNÇÕES DE LOGIN/SAIR/DETALHES/CHAT ---
+
+    function loginCliente() {
+        let email = document.getElementById("cliente-email").value;
+        let senha = document.getElementById("cliente-senha").value;
+
+        if (email && senha) {
+            mostrarTela('painel-cliente', 'home');
+        } else {
+            alert("Preencha e-mail e senha!");
+        }
+    }
+
+    function criarConta() {
+        let nome = document.getElementById("cadastro-nome").value;
+        let email = document.getElementById("cadastro-email").value;
+        let senha = document.getElementById("cadastro-senha").value;
+
+        if (nome && email && senha) {
+            alert("Conta criada para: " + nome + " (" + email + ")");
+            mostrarTela('painel-cliente', 'home');
+        } else {
+            alert("Preencha todos os campos obrigatórios!");
+        }
+    }
+
+    function loginColaborador() {
+        let usuario = document.getElementById("colab-usuario").value;
+        let senha = document.getElementById("colab-senha").value;
+        if (colaboradores[usuario] === senha) {
+            alert("Login Colaborador realizado com sucesso!");
+        } else {
+            alert("Usuário ou senha inválidos.");
+        }
+    }
+
+    function sair() {
+        document.getElementById("painel-cliente").style.display = "none";
+        document.getElementById("chat-maia").style.display = "none";
+        document.getElementById("tela-inicial").classList.remove("hidden");
+        document.querySelector('.cart-fixed-bar').classList.add('hidden');
+        if (autoSlideInterval) clearInterval(autoSlideInterval); // Para o carrossel
+        alert("Logout realizado com sucesso!");
+    }
+
+    function toggleFavorite(optionalId) {
+        const id = optionalId || produtoAtual.id;
+        if (!id) return; 
+
+        const index = favoritos.indexOf(id);
+        
+        if (index > -1) {
+            favoritos.splice(index, 1);
+            alert("Produto removido dos Favoritos!");
+        } else {
+            favoritos.push(id);
+            alert("Produto adicionado aos Favoritos!");
+        }
+        
+        if (!optionalId) {
+             // updateFavoriteButton(id); 
+        }
+        
+        console.log("Lista de Favoritos:", favoritos); 
+    }
+
+    function updateFavoriteButton(id) {
+        const isFavorite = favoritos.includes(id);
+        const favButton = document.getElementById('favorite-button');
+        if (favButton) { 
+             favButton.textContent = isFavorite ? '❤' : '♡';
+        }
+    }
+    
+    function mostrarDetalhesProduto(fruta, tipo) {
+        const produtoData = produtosMavy.find(p => p.fruta === fruta);
+        const item = produtoData ? produtoData[tipo] : null;
+
+        if (item) {
+            produtoAtual.id = item.id;
+            produtoAtual.fruta = fruta;
+            produtoAtual.tipo = tipo; 
+            
+            document.getElementById('detail-title').textContent = item.nome;
+            document.getElementById('detail-price').textContent = formatarPreco(item.preco);
+            document.getElementById('detail-img').src = item.img;
+            document.getElementById('detail-text').textContent = item.descricao;
+            document.getElementById('detail-how-to').textContent = item.uso;
+
+            mostrarTela('painel-cliente', 'detail');
+        } else {
+            alert("Produto não encontrado.");
+        }
+    }
+    
+    // Funções do Chat MaIA
+    function toggleChat() {
+         const chat = document.getElementById('chat-maia');
+        if (chat.style.display === 'none' || chat.style.display === '') {
+            chat.style.display = 'flex';
+        } else {
+            chat.style.display = 'none';
+        }
+    }
+    
+    function criarMensagem(texto, tipo) {
+        const chatBody = document.getElementById('chat-body');
+        const messageDiv = document.createElement('div');
+        messageDiv.classList.add('chat-message');
+        messageDiv.classList.add(tipo === 'user' ? 'user-message' : 'maia-message');
+        messageDiv.textContent = texto;
+        chatBody.appendChild(messageDiv);
+        chatBody.scrollTop = chatBody.scrollHeight; // Scroll to bottom
+        return messageDiv;
+    }
+
+    function obterRespostaMaia(inputUsuario) {
+        const lowerInput = inputUsuario.toLowerCase();
+        
+        if (lowerInput.includes('olá') || lowerInput.includes('oi')) {
+            return "Olá! Como posso te ajudar hoje?";
+        } else if (lowerInput.includes('esfoliante')) {
+            return "Temos esfoliantes de Maracujá (para peles sensíveis), Morango (para peles oleosas/acneicas), Manga (para peles secas) e Melancia (para hidratação e revitalização)! Qual te interessa?";
+        } else if (lowerInput.includes('hidratante')) {
+            return "Nossos hidratantes são perfeitos para complementar seu cuidado. Temos de Maracujá, Morango, Manga e Melancia. Qual tipo de pele você tem?";
+        } else if (lowerInput.includes('maracujá') || lowerInput.includes('maracuja')) {
+            return "O Maracujá é ótimo para peles sensíveis, acalmando irritações e vermelhidões. Nossos produtos de Maracujá são pensados para oferecer alívio e bem-estar.";
+        } else if (lowerInput.includes('morango')) {
+            return "O Morango é ideal para peles oleosas ou com tendência a acne, ajudando a controlar a oleosidade e a uniformizar a pele.";
+        } else if (lowerInput.includes('manga')) {
+            return "A Manga é super hidratante e nutritiva, perfeita para peles ressecadas e secas que precisam de um cuidado extra e maciez.";
+        } else if (lowerInput.includes('melancia')) {
+            return "A Melancia oferece hidratação profunda e revitalização, deixando a pele fresca e com um aspecto saudável. É perfeita para um cuidado diário.";
+        } else if (lowerInput.includes('ingredientes')) {
+            return "Todos os nossos produtos utilizam ingredientes naturais e são livres de parabenos. Você pode ver a lista completa na página de detalhes de cada produto.";
+        } else if (lowerInput.includes('pedido')) {
+            return "Para acompanhar seu pedido, acesse a seção 'Meus Pedidos' no topo da página ou entre em contato com nosso suporte informando o número do seu pedido.";
+        } else if (lowerInput.includes('pagamento')) {
+            return "Aceitamos PIX, cartão de crédito (Visa, Master, Elo) e boleto bancário. Qual você prefere?";
+        } else if (lowerInput.includes('ajuda') || lowerInput.includes('problema')) {
+            return "Para questões mais específicas, você pode entrar em contato com nosso suporte via e-mail ou telefone. Posso te ajudar com alguma informação sobre produtos?";
+        } else if (lowerInput.includes('cupom')) {
+            return "Fique de olho em nossas promoções! No momento, temos 'MAVY10' para 10% de desconto e 'FRETEZERO' para frete grátis em compras acima de R$100. Aplique-os na sacola!";
+        } else if (lowerInput.includes('obrigado') || lowerInput.includes('valeu')) {
+            return "De nada! Se precisar de mais alguma coisa, é só chamar. Mavy está sempre aqui para você!";
+        } else if (lowerInput.includes('sair') || lowerInput.includes('fechar')) {
+            toggleChat(); // Fecha o chat se o usuário pedir
+            return "Até logo! 😊";
+        }
+        else {
+            const palavrasChaveFoco = {
+                "sensivel": ["maracuja"],
+                "irritada": ["maracuja"],
+                "calmante": ["maracuja"],
+                "vermelhidao": ["maracuja"],
+                "coceira": ["maracuja"],
+                "oleosa": ["morango"],
+                "acne": ["morango"],
+                "ressecada": ["manga"],
+                "seca": ["manga"],
+                "hidratacao": ["melancia"],
+                "revitalizacao": ["melancia"]
+            };
+
+            for (const foco in palavrasChaveFoco) {
+                if (lowerInput.includes(foco)) {
+                    const frutasRecomendadas = palavrasChaveFoco[foco].join(', ');
+                    return `Para pele ${foco}, eu recomendaria produtos à base de ${frutasRecomendadas}. Eles são ótimos para isso!`;
+                }
+            }
+            return "Desculpe, não entendi. Você pode tentar reformular sua pergunta ou perguntar sobre um produto específico (ex: 'Esfoliante de maracujá')?";
+        }
+    }
+
+    function enviarMensagem() {
+        const chatInput = document.getElementById('chat-input-text');
+        const userMessageText = chatInput.value.trim();
+
+        if (userMessageText !== "") {
+            criarMensagem(userMessageText, 'user');
+            chatInput.value = '';
+
+            setTimeout(() => {
+                const maiaResponse = obterRespostaMaia(userMessageText);
+                criarMensagem(maiaResponse, 'maia');
+            }, 500); 
+        }
+    }
+    
+    function iniciarChatIA() {
+        toggleChat(); 
+        const chatBody = document.getElementById('chat-body');
+        
+        chatBody.innerHTML = '';
+        
+        criarMensagem("Para solicitar nossos serviços de IA, por favor, envie uma mensagem com o título: 'PEDIDO IA', seguido do seu nome, nome da sua empresa e uma breve descrição do serviço que você busca (ex: Otimização de logística, Análise de dados de mercado, etc.). Nossa equipe de suporte responderá em breve.", 'maia');
+    }
+
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const chatInput = document.getElementById('chat-input-text');
+        if (chatInput) {
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    enviarMensagem();
+                }
+            });
+        }
+        mostrarTela('tela-inicial');
+        // Inicializa o carrossel na primeira vez que a Home for carregada (se for o caso)
+        // O `mostrarTela` já cuida de iniciar/parar o auto-slide.
+    });
+
+    </script>
+</body>
+</html>
